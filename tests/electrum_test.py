@@ -1331,3 +1331,11 @@ def test_normalize() -> None:
             texts.append(f"a {edge} {edge} b")
     for text in texts:
         assert electrum._normalize(text) == _normalize_reference(text)
+
+
+@pytest.mark.parametrize("mnemonic", ["", "   ", "\t\n"])
+def test_lang_from_mnemonic_refuses_a_sentence_of_no_words(mnemonic: str) -> None:
+    """A sentence of no words is in no word-list (issue #254)."""
+    err_msg = "^unknown language for mnemonic: 0 words$"
+    with pytest.raises(Bip39Slip39ValueError, match=err_msg):
+        electrum.lang_from_mnemonic(mnemonic)

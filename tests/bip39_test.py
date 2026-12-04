@@ -691,3 +691,11 @@ def test_a_language_replaced_mid_conversion_does_not_mix_two_loads(
         # the registries are process-wide: put "en" back
         wordlists.load_lang("en", data_file("english.txt"))
     assert replaced
+
+
+@pytest.mark.parametrize("mnemonic", ["", "   ", "\t\n"])
+def test_lang_from_mnemonic_refuses_a_sentence_of_no_words(mnemonic: str) -> None:
+    """A sentence of no words is in no word-list (issue #254)."""
+    err_msg = "^unknown language for mnemonic: 0 words$"
+    with pytest.raises(Bip39Slip39ValueError, match=err_msg):
+        bip39.lang_from_mnemonic(mnemonic)
