@@ -576,7 +576,9 @@ def lang_from_mnemonic(mnemonic: Mnemonic) -> str:
     Simplified and Traditional sharing 1275 of their 2048 words.
     """
     assert_type(mnemonic, str, "mnemonic")
-    candidates = ELECTRUM_WORDLISTS.langs_of_words(_decodable(mnemonic).split())
+    words = _decodable(mnemonic).split()
+    # a sentence of no words is in every word-list, and in no language
+    candidates = ELECTRUM_WORDLISTS.langs_of_words(words) if words else []
     if not candidates:
         # never the sentence itself: a mnemonic one typo away from being
         # valid is one typo away from being recovered, and an exception

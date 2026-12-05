@@ -243,7 +243,8 @@ def lang_from_mnemonic(mnemonic: Mnemonic) -> str:
     not a word anywhere else in this module either.
     """
     assert_type(mnemonic, str, "mnemonic")
-    candidates = _candidate_langs(mnemonic)
+    # a sentence of no words is in every word-list, and in no language
+    candidates = _candidate_langs(mnemonic) if mnemonic.split() else []
     if not candidates:
         # never the sentence itself: a mnemonic one typo away from being
         # valid is one typo away from being recovered, and an exception
